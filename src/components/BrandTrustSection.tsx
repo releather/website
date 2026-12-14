@@ -36,7 +36,13 @@ export default function BrandTrustSection() {
           {testimonials.map(({ icon, quote }, i) => (
             <blockquote
               key={i}
-              className="flex flex-col items-center rounded-lg border-2 border-black bg-black/10 px-5 py-6 text-center"
+              className={`flex flex-col items-center px-6 py-7 text-center ${
+                i === 0
+                  ? "brush-stroke-panel"
+                  : i === 1
+                    ? "brush-stroke-panel-alt"
+                    : "brush-stroke-panel-alt2"
+              }`}
             >
               <i
                 className={`${icon} mb-3 text-2xl text-black`}
