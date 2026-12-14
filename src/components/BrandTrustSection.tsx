@@ -25,7 +25,7 @@ export default function BrandTrustSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <h2
           id="brand-trust-heading"
-          className="font-display text-4xl font-normal leading-tight tracking-tighter text-black sm:text-5xl lg:text-6xl text-center"
+          className="mx-auto w-fit bg-white px-4 py-2 font-display text-4xl font-normal leading-tight tracking-tighter text-black sm:text-5xl lg:text-6xl text-center"
         >
           LEATHER RESTORATION SPECIALISTS
         </h2>
