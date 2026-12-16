@@ -1,18 +1,22 @@
 const testimonials = [
   {
     icon: "fas fa-couch",
-    quote:
-      "Two couches restored to perfect condition—pickup and communication were super easy. Don't buy new when ReLeather can restore.",
+    before: "Two couches restored to perfect condition—pickup and communication were super easy. ",
+    highlight: "Don't buy new when ReLeather can restore.",
+    after: "",
   },
   {
     icon: "fas fa-gem",
-    quote:
-      "Less than half the cost of a new couch. My dog-worn furniture looks almost brand new. Get a quote before you replace.",
+    before: "",
+    highlight: "Less than half the cost of a new couch.",
+    after:
+      " My dog-worn furniture looks almost brand new. Get a quote before you replace.",
   },
   {
     icon: "fas fa-star",
-    quote:
-      "Redyed and restuffed our 14-year-old set. Looks brand new in three weeks. Five out of five stars.",
+    before: "Redyed and restuffed our 14-year-old set. ",
+    highlight: "Looks brand new in three weeks.",
+    after: " Five out of five stars.",
   },
 ];
 
@@ -33,44 +37,24 @@ export default function BrandTrustSection() {
           Trusted restoration experts serving high-end leather products.
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map(({ icon, quote }, i) => {
-            const topEdge =
-              i === 0
-                ? "brush-stroke-edge-top"
-                : i === 1
-                  ? "brush-stroke-edge-top-alt"
-                  : "brush-stroke-edge-top-alt2";
-            const bottomEdge =
-              i === 0
-                ? "brush-stroke-edge-bottom"
-                : i === 1
-                  ? "brush-stroke-edge-bottom-alt"
-                  : "brush-stroke-edge-bottom-alt2";
-            return (
-              <blockquote
-                key={i}
-                className="flex flex-col items-center text-center"
-              >
-                <span
-                  className={`brush-stroke-edge ${topEdge}`}
-                  aria-hidden
-                />
-                <div className="px-6 py-5">
-                  <i
-                    className={`${icon} mb-3 text-2xl text-black`}
-                    aria-hidden
-                  />
-                  <p className="font-sans text-base font-medium leading-snug text-black/95">
-                    &ldquo;{quote}&rdquo;
-                  </p>
-                </div>
-                <span
-                  className={`brush-stroke-edge ${bottomEdge}`}
-                  aria-hidden
-                />
-              </blockquote>
-            );
-          })}
+          {testimonials.map(({ icon, before, highlight, after }, i) => (
+            <blockquote
+              key={i}
+              className="flex flex-col items-center px-2 text-center"
+            >
+              <i
+                className={`${icon} mb-3 text-2xl text-black`}
+                aria-hidden
+              />
+              <p className="font-sans text-base font-medium leading-snug text-black/95">
+                &ldquo;{before}
+                <span className="bg-white px-1">
+                  {highlight}
+                </span>
+                {after}&rdquo;
+              </p>
+            </blockquote>
+          ))}
         </div>
       </div>
     </section>
