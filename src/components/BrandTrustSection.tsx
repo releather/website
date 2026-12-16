@@ -1,3 +1,13 @@
+const brandLogos = [
+  "American Leather",
+  "Bradington-Young",
+  "Hancock & Moore",
+  "Ralph Lauren",
+  "Restoration Hardware",
+  "Arizona Leather",
+  "Scandinavian Designs",
+];
+
 const testimonials = [
   {
     icon: "fas fa-couch",
@@ -36,6 +46,18 @@ export default function BrandTrustSection() {
         <p className="mt-4 font-sans text-lg font-bold text-black/90 text-center">
           Trusted restoration experts serving high-end leather products.
         </p>
+        <ul
+          className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+          aria-label="Furniture brands we restore"
+        >
+          {brandLogos.map((brand) => (
+            <li key={brand}>
+              <span className="inline-block bg-white px-3 py-2 font-sans text-[0.65rem] font-black uppercase tracking-[0.08em] text-black sm:text-xs">
+                {brand}
+              </span>
+            </li>
+          ))}
+        </ul>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map(({ icon, before, highlight, after }, i) => (
             <blockquote
