@@ -33,26 +33,44 @@ export default function BrandTrustSection() {
           Trusted restoration experts serving high-end leather products.
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map(({ icon, quote }, i) => (
-            <blockquote
-              key={i}
-              className={`flex flex-col items-center px-6 py-7 text-center ${
-                i === 0
-                  ? "brush-stroke-panel"
-                  : i === 1
-                    ? "brush-stroke-panel-alt"
-                    : "brush-stroke-panel-alt2"
-              }`}
-            >
-              <i
-                className={`${icon} mb-3 text-2xl text-black`}
-                aria-hidden
-              />
-              <p className="font-sans text-base font-medium leading-snug text-black/95">
-                &ldquo;{quote}&rdquo;
-              </p>
-            </blockquote>
-          ))}
+          {testimonials.map(({ icon, quote }, i) => {
+            const topEdge =
+              i === 0
+                ? "brush-stroke-edge-top"
+                : i === 1
+                  ? "brush-stroke-edge-top-alt"
+                  : "brush-stroke-edge-top-alt2";
+            const bottomEdge =
+              i === 0
+                ? "brush-stroke-edge-bottom"
+                : i === 1
+                  ? "brush-stroke-edge-bottom-alt"
+                  : "brush-stroke-edge-bottom-alt2";
+            return (
+              <blockquote
+                key={i}
+                className="flex flex-col items-center text-center"
+              >
+                <span
+                  className={`brush-stroke-edge ${topEdge}`}
+                  aria-hidden
+                />
+                <div className="px-6 py-5">
+                  <i
+                    className={`${icon} mb-3 text-2xl text-black`}
+                    aria-hidden
+                  />
+                  <p className="font-sans text-base font-medium leading-snug text-black/95">
+                    &ldquo;{quote}&rdquo;
+                  </p>
+                </div>
+                <span
+                  className={`brush-stroke-edge ${bottomEdge}`}
+                  aria-hidden
+                />
+              </blockquote>
+            );
+          })}
         </div>
       </div>
     </section>
